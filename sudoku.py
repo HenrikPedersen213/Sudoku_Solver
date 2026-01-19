@@ -5,7 +5,7 @@ class Sudoku(ABC):
     """Generic (abstract) representation of Sudoku board"""
 
     def __init__(self, initial_board: list[list[int]], box_width: int, box_height: int):
-        self.intitial_board = initial_board
+        self.initial_board = initial_board
         self.box_width = box_width
         self.box_height = box_height
 
@@ -15,8 +15,15 @@ class Sudoku(ABC):
         Board should be square and compatible with box width and height.
         Raises ValueError if invalid.
         """
+        for board in self.initial_board:
+            if len(board) != len(self.initial_board):
+                raise ValueError("Invalid input: Box width and height must match")
+            else:
+                pass
 
-        
+        if self.box_height * self.box_width != len(self.initial_board):
+            raise ValueError("Invalid input: Box width and height must match")
+
         pass
 
     def _set_up_board(self):
@@ -55,7 +62,28 @@ class Sudoku(ABC):
          2 . . | 9 . . | . . .
          . . . | . . . | . . 8
         """
-        return ""  # Placeholder
+        final_string = ""
+        final_string += "HENRIK'S SUDOKU self" + "\n"
+        final_string += (
+            "* " * (self.box_height * self.box_width + self.box_height) + "\n"
+        )
+        for row in range(len(self.board)):
+            if row % self.box_width == 0 and row != 0:
+                final_string += (
+                    "- " * (self.box_height * self.box_width + self.box_height) + "\n"
+                )
+
+            for col in range(len(self.board[0])):
+                if col % self.box_height == 0 and col != 0:
+                    final_string += " | "
+
+                if col == (self.box_height * self.box_width) - 1:
+                    final_string += str(self.board[row][col]) + "\n"
+                else:
+                    final_string += str(self.board[row][col]) + " "
+        final_string += "\n"
+
+        return final_string  # Placeholder
 
 
 # Subclass of Sudoku
