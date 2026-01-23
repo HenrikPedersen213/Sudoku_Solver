@@ -159,7 +159,7 @@ if __name__ == "__main__":
     """Test reading Sudoku boards (if run as main module)"""
 
     print("\nReading 6x6 Sudoku boards in compact (matrix) format:\n")
-    example_file_compact_format = Path(r"boards\6x6.txt")
+    example_file_compact_format = Path(r"sudoku_datafiler/6x6.txt")
     boards = read_sudoku_boards(example_file_compact_format)
     for puzzle, solution in boards:
         print("Puzzle:")
@@ -171,7 +171,7 @@ if __name__ == "__main__":
         print()
 
     print("Reading Sudoku boards in oneline format:\n")
-    example_file_online_format = Path(r"boards\extra\sudoku_10.csv")
+    example_file_online_format = Path(r"sudoku_datafiler/bonusoppgaver/sudoku_100.csv")
     for board in sudoku_board_generator_oneline(example_file_online_format):
         print("Board:")
         for row in board:

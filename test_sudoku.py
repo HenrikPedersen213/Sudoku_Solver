@@ -1,5 +1,5 @@
 import pytest  # Required, run e.g. 'pip install pytest' to install
-from sudoku_vanilla_solution import (
+from sudoku import (
     Box,
     Column,
     Row,
@@ -16,7 +16,7 @@ def test_init_elements():
     """Test initialization of Rows, Columns, and Boxes"""
     Row()
     Column()
-    Box(box_height=3, box_width=3)
+    Box()
 
 
 def test_init_square():
@@ -26,7 +26,7 @@ def test_init_square():
         max_value=9,
         row=Row(),
         column=Column(),
-        box=Box(box_height=3, box_width=3),
+        box=Box(),
     )
 
 
