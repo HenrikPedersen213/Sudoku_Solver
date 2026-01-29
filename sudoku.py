@@ -1,6 +1,5 @@
 from abc import ABC, abstractmethod
 
-
 class Sudoku(ABC):
     """Generic (abstract) representation of Sudoku board"""
 
@@ -20,7 +19,7 @@ class Sudoku(ABC):
         """
         for board in self.initial_board:
             if len(board) != len(self.initial_board):
-                raise ValueError("Invalid input: Box width and height must match")
+                raise ValueError("Invalid input: invalid board")
             else:
                 pass
 
@@ -95,7 +94,6 @@ class Sudoku(ABC):
             return True
         if curr_col == board_dimension:
             return self.solverecursive(curr_row + 1, 0)
-
         cur_square = self.totalrows[curr_row].elements[curr_col]
         cur_possible = cur_square.possible_values()
 
@@ -112,7 +110,7 @@ class Sudoku(ABC):
     def solve(self) -> list[list[int]] | None:
         """Solve Sudoku and return board with all values filled in"""
         solution = []
-        if not self.solverecursive(0, 0):
+        if not self.solverecursive(0,0):
             return None
         for x in self.totalrows:
             temp_list = []

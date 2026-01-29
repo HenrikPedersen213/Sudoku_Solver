@@ -154,6 +154,26 @@ def sudoku_board_generator_oneline(file_path: str | Path):
             if board_str:  # Skip any empty lines
                 yield sudoku_oneline_to_int_list(board_str)
 
+def read_single_sudoku_board(path: Path) -> list[list[int]]:
+    board = []
+
+    with open(path, "r") as f:
+        for line in f:
+            tokens = line.strip().split()
+            if not tokens:
+                continue
+
+            row = []
+            for token in tokens:
+                if token == "." or token == "0":
+                    row.append(0)
+                else:
+                    row.append(int(token))
+
+            board.append(row)
+
+    return board
+
 
 if __name__ == "__main__":
     """Test reading Sudoku boards (if run as main module)"""
