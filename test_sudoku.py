@@ -14,9 +14,9 @@ from sudoku import (
 
 def test_init_elements():
     """Test initialization of Rows, Columns, and Boxes"""
-    Row(1)
-    Column(1)
-    Box(1,3,3)
+    Row()
+    Column()
+    Box(box_height=3, box_width=3)
 
 
 def test_init_square():
@@ -24,16 +24,17 @@ def test_init_square():
     Square(
         value=0,
         max_value=9,
-        row=Row(1),
-        column=Column(1),
-        box=Box(1,3,3),
+        row=Row(),
+        column=Column(),
+        box=Box(box_height=3, box_width=3),
     )
 
 
 def test_init_sudoku_4x4():
     """Test initialization of Sudoku_4x4"""
     board = [[0 for _ in range(4)] for _ in range(4)]  # Empty board
-    sudoku = Sudoku_4x4(board,2,2)
+    sudoku = Sudoku_4x4(board)
+    assert sudoku.side_length == 4
     assert sudoku.box_height == 2
     assert sudoku.box_width == 2
 
@@ -41,15 +42,17 @@ def test_init_sudoku_4x4():
 def test_init_sudoku_6x6():
     """Test initialization of Sudoku_6x6"""
     board = [[0 for _ in range(6)] for _ in range(6)]  # Empty board
-    sudoku = Sudoku_6x6(board,2,3)
-    assert sudoku.box_height == 3
-    assert sudoku.box_width == 2
+    sudoku = Sudoku_6x6(board)
+    assert sudoku.side_length == 6
+    assert sudoku.box_height == 2
+    assert sudoku.box_width == 3
 
 
 def test_init_sudoku_9x9():
     """Test initialization of Sudoku_9x9"""
     board = [[0 for _ in range(9)] for _ in range(9)]  # Empty board
-    sudoku = Sudoku_9x9(board,3,3)
+    sudoku = Sudoku_9x9(board)
+    assert sudoku.side_length == 9
     assert sudoku.box_height == 3
     assert sudoku.box_width == 3
 
@@ -62,7 +65,7 @@ def test_sudoku_4x4_invalid_dimensions():
         [2, 1, 4, 3],
     ]
     with pytest.raises(ValueError):
-        Sudoku_4x4(board,2,2)
+        Sudoku_4x4(board)
 
 
 def test_sudoku_4x4_duplicate_values():
@@ -74,7 +77,7 @@ def test_sudoku_4x4_duplicate_values():
         [1, 2, 1, 0],
     ]
     with pytest.raises(ValueError):
-        Sudoku_4x4(board,2,2)
+        Sudoku_4x4(board)
 
 
 def test_sudoku_6x6_invalid_values():
@@ -88,7 +91,7 @@ def test_sudoku_6x6_invalid_values():
         [4, 0, 0, 6, 0, 0],
     ]
     with pytest.raises(ValueError):
-        Sudoku_6x6(board,2,3)
+        Sudoku_6x6(board)
 
 
 def test_sudoku_4x4_solve_single_square_left():
@@ -105,7 +108,7 @@ def test_sudoku_4x4_solve_single_square_left():
         [2, 1, 4, 3],
         [4, 3, 2, 1],
     ]
-    sudoku = Sudoku_4x4(board,2,2)
+    sudoku = Sudoku_4x4(board)
     solved_board = sudoku.solve()
 
     assert solved_board == expected_board
@@ -129,7 +132,7 @@ def test_sudoku_6x6_solve_simple():
         [6, 5, 2, 3, 1, 4],
         [3, 4, 1, 6, 2, 5],
     ]
-    sudoku = Sudoku_6x6(board,2,3)
+    sudoku = Sudoku_6x6(board)
     solved_board = sudoku.solve()
 
     assert solved_board == expected_board
@@ -161,7 +164,7 @@ def test_sudoku_9x9_solve_hard():
         [5, 7, 9, 8, 2, 3, 4, 1, 6],
     ]
 
-    sudoku = Sudoku_9x9(board,3,3)
+    sudoku = Sudoku_9x9(board)
     solved_board = sudoku.solve()
 
     assert solved_board == expected_board

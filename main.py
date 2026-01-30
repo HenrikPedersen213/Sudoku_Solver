@@ -2,7 +2,7 @@ from pathlib import Path
 from sudoku_reader import read_sudoku_boards
 from sudoku import Sudoku
 
-boards = read_sudoku_boards(Path("sudoku_datafiler/9x9_easy.txt"))
+boards = read_sudoku_boards(Path("sudoku_datafiler/9x9.txt"))
 
 for board,solution in boards:
     sudoku = Sudoku(board, 3,3)

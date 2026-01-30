@@ -1,5 +1,6 @@
 from abc import ABC, abstractmethod
 
+
 class Sudoku(ABC):
     """Generic (abstract) representation of Sudoku board"""
 
@@ -7,6 +8,7 @@ class Sudoku(ABC):
         self.initial_board = initial_board
         self.box_width = box_width
         self.box_height = box_height
+        self.side_length = box_height * box_width
         self.totalrows = []
         self.totalcolumns = []
         self.totalboxes = []
@@ -18,26 +20,24 @@ class Sudoku(ABC):
         Raises ValueError if invalid.
         """
         for board in self.initial_board:
-            if len(board) != len(self.initial_board):
+            if len(board) != self.side_length:
                 raise ValueError("Invalid input: invalid board")
             else:
                 pass
 
-        if self.box_height * self.box_width != len(self.initial_board):
-            raise ValueError("Invalid input: Box width and height must match")
-
     def _set_up_board(self):
         """Initialize squares and elements (rows, columns, boxes) of the board"""
-        if self.box_height != self.box_width:
-            self.initial_board = [
-                list(row) for row in zip(*self.initial_board[::-1])
-            ]  # method to rotate a box 90 degrees
-
         naming = 1
         for row in self.initial_board:
-            self.totalrows.append(Row(naming))
-            self.totalcolumns.append(Column(naming))
-            self.totalboxes.append(Box(naming, self.box_width, self.box_height))
+            temp_row = Row()
+            temp_row.rownum = naming
+            temp_col = Column()
+            temp_col.colnum = naming
+            temp_box = Box(self.box_width, self.box_height)
+            temp_box.boxnum = naming
+            self.totalrows.append(temp_row)
+            self.totalcolumns.append(temp_col)
+            self.totalboxes.append(temp_box)
             naming += 1
 
         rowindex = 0
@@ -110,7 +110,7 @@ class Sudoku(ABC):
     def solve(self) -> list[list[int]] | None:
         """Solve Sudoku and return board with all values filled in"""
         solution = []
-        if not self.solverecursive(0,0):
+        if not self.solverecursive(0, 0):
             return None
         for x in self.totalrows:
             temp_list = []
@@ -118,8 +118,7 @@ class Sudoku(ABC):
                 temp_list.append(i.value)
             solution.append(temp_list)
             self.initial_board = solution
-        if self.box_height != self.box_width:
-            return list(map(list, zip(*solution)))[::-1]
+        print(self)
         return solution
 
     # Implement a general __str__, or override it in subclasses - your choice
@@ -164,8 +163,8 @@ class Sudoku(ABC):
 
 # Subclass of Sudoku
 class Sudoku_4x4(Sudoku):
-    def __init__(self, initial_board, box_width, box_height):
-        super().__init__(initial_board, box_width, box_height)
+    def __init__(self, initial_board):
+        super().__init__(initial_board, 2, 2)
         self._validate_board_dimensions()
         self._set_up_board()
         self._validate_board_values()
@@ -173,8 +172,8 @@ class Sudoku_4x4(Sudoku):
 
 # Subclass of Sudoku
 class Sudoku_6x6(Sudoku):
-    def __init__(self, initial_board, box_width, box_height):
-        super().__init__(initial_board, box_width, box_height)
+    def __init__(self, initial_board):
+        super().__init__(initial_board, 3, 2)
         self._validate_board_dimensions()
         self._set_up_board()
         self._validate_board_values()
@@ -182,8 +181,8 @@ class Sudoku_6x6(Sudoku):
 
 # Subclass of Sudoku
 class Sudoku_9x9(Sudoku):
-    def __init__(self, initial_board, box_width, box_height):
-        super().__init__(initial_board, box_width, box_height)
+    def __init__(self, initial_board):
+        super().__init__(initial_board, 3, 3)
         self._validate_board_dimensions()
         self._set_up_board()
         self._validate_board_values()
@@ -253,9 +252,9 @@ class Element(ABC):
 # Subclass of Element
 # Should implement __str__ to print as a horizontal row
 class Row(Element):
-    def __init__(self, rownum):
+    def __init__(self):
         super().__init__()
-        self.rownum = rownum
+        self.rownum = 0
 
     def __str__(self):
         output = f"\n"
@@ -267,9 +266,9 @@ class Row(Element):
 # Subclass of Element
 # Should implement __str__ to print as a vertical column
 class Column(Element):
-    def __init__(self, colnum):
+    def __init__(self):
         super().__init__()
-        self.colnum = colnum
+        self.colnum = 0
 
     def __str__(self):
         output = f"Column{self.colnum}: \n"
@@ -281,9 +280,9 @@ class Column(Element):
 # Subclass of Element
 # Should implement __str__ to print as a box
 class Box(Element):
-    def __init__(self, boxnum, box_width, box_height):
+    def __init__(self, box_width, box_height):
         super().__init__()
-        self.boxnum = boxnum
+        self.boxnum = 0
         self.box_width = box_width
         self.box_height = box_height
 
